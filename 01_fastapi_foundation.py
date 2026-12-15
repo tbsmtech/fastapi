@@ -43,3 +43,15 @@ def order_status():
     "total_today": "2_340_23",
     "top_city": "Bengaluru"
     }
+
+@app. get ("/debug/request-info")
+async def request_info(request: Request):
+    """Inspect the raw request object"""
+    return {
+    "method" : request.method,
+    "url": str(request.url),
+    "headers": dict(request.headers),
+    "path_params": request.path_params,
+    "query_params": dict(request.query_params)
+    }
+ 
